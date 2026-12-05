@@ -10,7 +10,7 @@ import { PROJECTS } from "@/data/portfolio";
 
 function resolveProjectCovers(): Record<string, string> {
   const coversDir = path.join(process.cwd(), "public", "projects");
-  const exts = [".png", ".webp", ".jpg", ".jpeg"];
+  const exts = [".png", ".webp", ".jpg", ".jpeg", ".svg"];
   const map: Record<string, string> = {};
 
   for (const project of PROJECTS) {

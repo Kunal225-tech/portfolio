@@ -70,11 +70,7 @@ export function ProjectCover({
         </div>
 
         <div className="flex h-[calc(100%-33px)] flex-col items-center justify-center p-6 text-center">
-          <Package className="h-8 w-8 text-amber-400/80" />
-          <div className="mt-3 font-serif text-2xl text-white">{title}</div>
-          <p className="mt-1 font-mono text-[11px] text-zinc-400">
-            Add screenshot at public/projects/{projectId}.png
-          </p>
+          <Package className="h-9 w-9 text-amber-400/80" />
         </div>
       </div>
     );
@@ -95,8 +91,12 @@ export function ProjectCover({
         </div>
 
         <div className="flex min-w-0 items-center gap-1.5 rounded-md border border-white/10 bg-black/40 px-2.5 py-0.5 font-mono text-[10px] text-zinc-300">
-          <Globe className="h-2.5 w-2.5 shrink-0 text-emerald-400" />
-          <span className="truncate">{hostname}</span>
+          {liveUrl ? (
+            <Globe className="h-2.5 w-2.5 shrink-0 text-emerald-400" />
+          ) : (
+            <Package className="h-2.5 w-2.5 shrink-0 text-amber-400" />
+          )}
+          <span className="truncate">{liveUrl ? hostname : `${title} · Android`}</span>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
