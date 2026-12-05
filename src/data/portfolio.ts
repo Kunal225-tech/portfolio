@@ -53,7 +53,7 @@ export const PROFILE = {
   email: "kishorekunal225@gmail.com",
   phone: "+91-9693245344",
   githubUsername: "Kunal225-tech",
-  avatarUrl: "https://github.com/Kunal225-tech.png",
+  avatarUrl: "/profile.png",
   links: {
     github: "https://github.com/Kunal225-tech",
     linkedin: "https://www.linkedin.com/in/kunal-kishore-/",

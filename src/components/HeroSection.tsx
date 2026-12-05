@@ -115,16 +115,17 @@ export function HeroSection() {
             className="lg:col-span-4"
           >
             <div className="mx-auto w-full max-w-[290px] rounded-2xl border border-border-strong bg-surface p-2.5 shadow-xl lg:ml-auto">
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl border border-border bg-surface-elevated">
+              <div className="relative aspect-square overflow-hidden rounded-xl border border-border bg-surface-elevated">
                 {!imgFailed ? (
                   <Image
                     src={PROFILE.avatarUrl}
                     alt={`${PROFILE.name} profile portrait`}
-                    fill
+                    width={500}
+                    height={500}
                     unoptimized
                     priority
                     onError={() => setImgFailed(true)}
-                    className="object-cover grayscale-[18%] transition-all duration-500 hover:scale-[1.02] hover:grayscale-0"
+                    className="h-full w-full object-cover grayscale-[18%] transition-all duration-500 hover:scale-[1.02] hover:grayscale-0"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-bg/60 p-6 text-center">
