@@ -125,7 +125,7 @@ export function HeroSection() {
                     unoptimized
                     priority
                     onError={() => setImgFailed(true)}
-                    className="h-full w-full object-cover grayscale-[18%] transition-all duration-500 hover:scale-[1.02] hover:grayscale-0"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-[1.02]"
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center bg-bg/60 p-6 text-center">
