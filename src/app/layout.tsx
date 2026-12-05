@@ -26,7 +26,12 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Kunal Kishore — Full Stack Developer",
   description:
     "Portfolio of Kunal Kishore — Full Stack Developer building scalable web applications.",
@@ -38,6 +43,19 @@ export const metadata: Metadata = {
     "Portfolio",
     "Software Engineer",
   ],
+  openGraph: {
+    type: "website",
+    title: "Kunal Kishore — Full Stack Developer",
+    description:
+      "Building resilient web systems & thoughtful digital products.",
+    siteName: "Kunal Kishore",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Kunal Kishore — Full Stack Developer",
+    description:
+      "Building resilient web systems & thoughtful digital products.",
+  },
 };
 
 export default function RootLayout({

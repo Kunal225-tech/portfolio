@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Activity, ArrowUpRight, GitBranch, Star } from "lucide-react";
 import { TECH_STACK } from "@/data/portfolio";
 import { TechIcon } from "@/components/TechIcons";
+import { SectionReveal } from "@/components/SectionReveal";
 import type { GithubActivityResponse } from "@/app/api/github/route";
 
 const LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
@@ -48,47 +49,51 @@ export function StackAndGithubSection() {
   return (
     <section id="stack" className="border-b border-border">
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-8 sm:py-20">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle">
-          02 / Stack &amp; Engineering
-        </p>
-        <h2 className="mt-2 font-serif text-4xl tracking-tight text-fg sm:text-5xl">
-          Tech Stack &amp;{" "}
-          <span className="italic text-fg-muted">GitHub Activity</span>
-        </h2>
+        <SectionReveal>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle">
+            02 / Stack &amp; Engineering
+          </p>
+          <h2 className="mt-2 font-serif text-4xl tracking-tight text-fg sm:text-5xl">
+            Tech Stack &amp;{" "}
+            <span className="italic text-fg-muted">GitHub Activity</span>
+          </h2>
+        </SectionReveal>
 
         {/* Compact Flowing Tech Stack */}
-        <div className="tech-marquee-wrapper mt-8 overflow-hidden rounded-2xl border border-border bg-surface py-3">
-          <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-            <div className="tech-marquee-track items-center">
-              {[0, 1].map((dup) => (
-                <div
-                  key={dup}
-                  aria-hidden={dup === 1}
-                  className="flex shrink-0 items-center gap-2.5 pr-2.5"
-                >
-                  {TECH_STACK.map((tech, idx) => (
-                    <div
-                      key={`${dup}-${tech.name}-${idx}`}
-                      title={`${tech.name} — ${tech.note}`}
-                      className="group flex shrink-0 items-center gap-2 rounded-full border border-border bg-bg/70 px-3.5 py-1.5 transition-colors hover:border-border-strong hover:bg-surface-elevated"
-                    >
-                      <TechIcon
-                        name={tech.name}
-                        className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110"
-                      />
-                      <span className="whitespace-nowrap text-xs font-medium text-fg sm:text-sm">
-                        {tech.name}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ))}
+        <SectionReveal delay={0.06}>
+          <div className="tech-marquee-wrapper mt-8 overflow-hidden rounded-2xl border border-border bg-surface py-3">
+            <div className="overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+              <div className="tech-marquee-track items-center">
+                {[0, 1].map((dup) => (
+                  <div
+                    key={dup}
+                    aria-hidden={dup === 1}
+                    className="flex shrink-0 items-center gap-2.5 pr-2.5"
+                  >
+                    {TECH_STACK.map((tech, idx) => (
+                      <div
+                        key={`${dup}-${tech.name}-${idx}`}
+                        title={`${tech.name} — ${tech.note}`}
+                        className="group flex shrink-0 items-center gap-2 rounded-full border border-border bg-bg/70 px-3.5 py-1.5 transition-colors hover:border-border-strong hover:bg-surface-elevated"
+                      >
+                        <TechIcon
+                          name={tech.name}
+                          className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                        />
+                        <span className="whitespace-nowrap text-xs font-medium text-fg sm:text-sm">
+                          {tech.name}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
+        </SectionReveal>
 
         {/* Live GitHub Activity Graph */}
-        <div className="mt-6 rounded-2xl border border-border bg-surface p-6">
+        <SectionReveal delay={0.12} className="mt-6 rounded-2xl border border-border bg-surface p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface-elevated">
@@ -218,7 +223,7 @@ export function StackAndGithubSection() {
               ))}
             </div>
           )}
-        </div>
+        </SectionReveal>
       </div>
     </section>
   );

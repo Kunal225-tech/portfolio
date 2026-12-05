@@ -11,6 +11,7 @@ import {
   Send,
 } from "lucide-react";
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from "@/components/BrandIcons";
+import { SectionReveal } from "@/components/SectionReveal";
 import { PROFILE } from "@/data/portfolio";
 
 export function ContactSection() {
@@ -73,14 +74,16 @@ export function ContactSection() {
   return (
     <section id="contact">
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-8 sm:py-20">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle">
-          04 / Let&apos;s Connect
-        </p>
-        <h2 className="mt-2 font-serif text-4xl tracking-tight text-fg sm:text-5xl">
-          Start a <span className="italic text-fg-muted">Conversation</span>
-        </h2>
+        <SectionReveal>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle">
+            04 / Let&apos;s Connect
+          </p>
+          <h2 className="mt-2 font-serif text-4xl tracking-tight text-fg sm:text-5xl">
+            Start a <span className="italic text-fg-muted">Conversation</span>
+          </h2>
+        </SectionReveal>
 
-        <div className="mt-10 grid gap-6 lg:grid-cols-5">
+        <SectionReveal delay={0.08} className="mt-10 grid gap-6 lg:grid-cols-5">
           {/* Contact Details & Links */}
           <div className="flex flex-col justify-between gap-6 rounded-2xl border border-border bg-surface p-6 lg:col-span-2">
             <div>
@@ -285,7 +288,7 @@ export function ContactSection() {
               </div>
             </div>
           </form>
-        </div>
+        </SectionReveal>
       </div>
     </section>
   );

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Award, Cpu, GraduationCap, ShieldCheck, Trophy } from "lucide-react";
+import { SectionReveal } from "@/components/SectionReveal";
 import { CREDENTIALS, EDUCATION, type CredentialItem } from "@/data/portfolio";
 
 function KindIcon({ kind }: { kind: CredentialItem["kind"] }) {
@@ -21,13 +22,15 @@ export function CredentialsSection() {
   return (
     <section id="highlights" className="border-b border-border">
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-8 sm:py-20">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle">
-          03 / Recognition &amp; Foundation
-        </p>
-        <h2 className="mt-2 font-serif text-4xl tracking-tight text-fg sm:text-5xl">
-          Achievements, Patent &amp;{" "}
-          <span className="italic text-fg-muted">Education</span>
-        </h2>
+        <SectionReveal>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle">
+            03 / Recognition &amp; Foundation
+          </p>
+          <h2 className="mt-2 font-serif text-4xl tracking-tight text-fg sm:text-5xl">
+            Achievements, Patent &amp;{" "}
+            <span className="italic text-fg-muted">Education</span>
+          </h2>
+        </SectionReveal>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2">
           {CREDENTIALS.map((item, idx) => (
@@ -62,7 +65,7 @@ export function CredentialsSection() {
         </div>
 
         {/* Education Timeline */}
-        <div className="mt-8 rounded-2xl border border-border bg-surface p-6">
+        <SectionReveal delay={0.08} className="mt-8 rounded-2xl border border-border bg-surface p-6">
           <div className="flex items-center gap-2 border-b border-border pb-4">
             <GraduationCap className="h-4 w-4 text-accent" />
             <h3 className="text-base font-medium text-fg">Education</h3>
@@ -92,7 +95,7 @@ export function CredentialsSection() {
               </div>
             ))}
           </div>
-        </div>
+        </SectionReveal>
       </div>
     </section>
   );

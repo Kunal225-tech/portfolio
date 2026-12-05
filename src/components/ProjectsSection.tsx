@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Globe, Layers, X } from "lucide-react";
 import { GitHubIcon } from "@/components/BrandIcons";
 import { ProjectCover } from "@/components/ProjectCover";
+import { SectionReveal } from "@/components/SectionReveal";
 import { PROJECTS, type ProjectItem } from "@/data/portfolio";
 
 interface ProjectsSectionProps {
@@ -26,14 +27,14 @@ export function ProjectsSection({ coverImages = {} }: ProjectsSectionProps) {
   return (
     <section id="projects" className="border-b border-border">
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-8 sm:py-20">
-        <div>
+        <SectionReveal>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-subtle">
             01 / Selected Work
           </p>
           <h2 className="mt-2 font-serif text-4xl tracking-tight text-fg sm:text-5xl">
             Projects &amp; <span className="italic text-fg-muted">Case Studies</span>
           </h2>
-        </div>
+        </SectionReveal>
 
         <div className="mt-10 grid gap-5 md:grid-cols-2">
           {PROJECTS.map((project, idx) => (
